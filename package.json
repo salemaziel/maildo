@@ -1,29 +1,83 @@
 {
-  "name": "maildo",
-  "version": "1.4.3",
-  "description": "Mailto links extended.",
-  "keywords": [],
-  "author": "Sammy-T",
+  "name": "@salemaziel/maildo",
+  "version": "2.0.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "description": "Mailto, tel, and sms links extended — a modern, feature-complete successor to mailgo.",
+  "keywords": [
+    "mailto",
+    "mail",
+    "tel",
+    "callto",
+    "sms",
+    "gmail",
+    "outlook",
+    "office365",
+    "yahoo",
+    "telegram",
+    "whatsapp",
+    "skype",
+    "mailgo",
+    "maildo"
+  ],
+  "author": "Salem Aziel",
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Sammy-T/maildo.git"
+    "url": "git+https://github.com/salemaziel/maildo.git"
   },
-  "main": "index.js",
+  "homepage": "https://github.com/salemaziel/maildo#readme",
+  "bugs": {
+    "url": "https://github.com/salemaziel/maildo/issues"
+  },
   "type": "module",
+  "main": "./dist/maildo.cjs",
+  "module": "./dist/maildo.js",
+  "types": "./types/maildo.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/maildo.d.ts",
+      "import": "./dist/maildo.js",
+      "require": "./dist/maildo.cjs"
+    },
+    "./dist/index": "./dist/index.js",
+    "./dist/index.js": "./dist/index.js",
+    "./dist/index.css": "./dist/index.css",
+    "./dist/maildo.css": "./dist/maildo.css",
+    "./dist/maildo.min.css": "./dist/maildo.min.css",
+    "./dist/maildo.neumorphism.css": "./dist/maildo.neumorphism.css",
+    "./dist/maildo.neumorphism.min.css": "./dist/maildo.neumorphism.min.css",
+    "./dist/maildo.min.js": "./dist/maildo.min.js",
+    "./dist/maildo.dark.min.js": "./dist/maildo.dark.min.js",
+    "./dist/maildo.nocss.min.js": "./dist/maildo.nocss.min.js",
+    "./css": "./dist/maildo.min.css",
+    "./neumorphism.css": "./dist/maildo.neumorphism.min.css",
+    "./package.json": "./package.json"
+  },
   "files": [
-    "dist/**.js",
-    "dist/**.css"
+    "dist/*.js",
+    "dist/*.cjs",
+    "dist/*.css",
+    "types/**"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.js",
     "preview": "vite preview",
-    "prepublishOnly": "vite build"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm run build"
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/svelte": "^5.4.2",
+    "@testing-library/user-event": "^14.6.15",
+    "jsdom": "^31.3.0",
     "svelte": "^5.60.0",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   }
 }

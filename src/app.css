@@ -1,14 +1,55 @@
 #maildo-app {
-    color-scheme: light dark;
+    .maildo-root {
+        color-scheme: light dark;
 
-    --maildo-spacing: 1rem;
-    --maildo-modal-spacing-v: var(--maildo-spacing);
-    --maildo-modal-spacing-h: calc(var(--maildo-spacing) * 2);
-    --maildo-border-radius: 0.6rem;
-    --maildo-modal-bg-color: light-dark(#fff, #181c25);
-    --maildo-color: light-dark(#5b5d62, #c2c7d0);
-    --maildo-link-color: #646cff;
-    --maildo-link-hover-color: light-dark(#62659f, #8a8ff8);
+        --maildo-spacing: 1rem;
+        --maildo-modal-spacing-v: var(--maildo-spacing);
+        --maildo-modal-spacing-h: calc(var(--maildo-spacing) * 2);
+        --maildo-border-radius: 0.6rem;
+        --maildo-modal-bg-color: light-dark(#fff, #181c25);
+        --maildo-color: light-dark(#5b5d62, #c2c7d0);
+        --maildo-link-color: #646cff;
+        --maildo-link-hover-color: light-dark(#62659f, #8a8ff8);
+        --maildo-focus-ring: #646cff;
+        --maildo-gmail-hover: light-dark(#c46363, #f18888);
+        --maildo-outlook-hover: light-dark(#539cd7, #7fc3fb);
+        --maildo-yahoo-hover: light-dark(#ab58db, #cf87f9);
+        --maildo-telegram-hover: light-dark(#065780, #6ec4ef);
+        --maildo-whatsapp-hover: light-dark(#2aa280, #42d9ae);
+        --maildo-skype-hover: light-dark(#2f94b0, #41bddf);
+        --maildo-custom-color: light-dark(#0b790b, #7ee27e);
+        --maildo-custom-hover: light-dark(#085f08, #a2f0a2);
+    }
+
+    .maildo-root[data-theme="light"] {
+        color-scheme: light;
+        --maildo-modal-bg-color: #fff;
+        --maildo-color: #5b5d62;
+        --maildo-link-hover-color: #62659f;
+        --maildo-gmail-hover: #c46363;
+        --maildo-outlook-hover: #539cd7;
+        --maildo-yahoo-hover: #ab58db;
+        --maildo-telegram-hover: #065780;
+        --maildo-whatsapp-hover: #2aa280;
+        --maildo-skype-hover: #2f94b0;
+        --maildo-custom-color: #0b790b;
+        --maildo-custom-hover: #085f08;
+    }
+
+    .maildo-root[data-theme="dark"] {
+        color-scheme: dark;
+        --maildo-modal-bg-color: #181c25;
+        --maildo-color: #c2c7d0;
+        --maildo-link-hover-color: #8a8ff8;
+        --maildo-gmail-hover: #f18888;
+        --maildo-outlook-hover: #7fc3fb;
+        --maildo-yahoo-hover: #cf87f9;
+        --maildo-telegram-hover: #6ec4ef;
+        --maildo-whatsapp-hover: #42d9ae;
+        --maildo-skype-hover: #41bddf;
+        --maildo-custom-color: #7ee27e;
+        --maildo-custom-hover: #a2f0a2;
+    }
 
     * {
         font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -18,6 +59,7 @@
         padding: 0;
         margin: 0;
         border: none;
+        box-sizing: border-box;
     }
 
     h1, h2, h3, h4, h5, h6, p {
@@ -43,9 +85,16 @@
         color: var(--maildo-link-hover-color);
     }
 
+    a:focus-visible {
+        outline: 2px solid var(--maildo-focus-ring);
+        outline-offset: 2px;
+    }
+
     & dialog {
         width: 100vw;
         height: 100vh;
+        max-width: none;
+        max-height: none;
         position: fixed;
         top: 0;
         right: 0;
@@ -59,10 +108,15 @@
         background-color: #08090abf;
         backdrop-filter: blur(0.05rem);
         -webkit-backdrop-filter: blur(0.05rem);
-        z-index: 999;
+        z-index: 10000;
+
+        &:focus {
+            outline: none;
+        }
 
         & article {
-            max-width: 75vw;
+            min-width: 15rem;
+            max-width: min(32rem, 85vw);
             max-height: 90vh;
             width: auto;
             overflow: auto;
@@ -73,6 +127,23 @@
 
             & h4, p {
                 text-align: center;
+            }
+
+            & .maildo-title {
+                white-space: pre-line;
+                word-break: break-word;
+            }
+
+            & .maildo-details {
+                margin-top: 0;
+                margin-bottom: var(--maildo-spacing);
+            }
+
+            & .maildo-detail-row {
+                display: block;
+                margin-bottom: 0.25rem;
+                white-space: pre-line;
+                word-break: break-word;
             }
 
             & a > strong {
@@ -96,6 +167,7 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            gap: 0.25rem;
 
             & a {
                 width: 100%;
@@ -113,7 +185,7 @@
             }
 
             & a[href="#gmail"]:hover {
-                color: light-dark(#c46363 ,#f18888);
+                color: var(--maildo-gmail-hover);
                 background-color: #d471710f;
             }
 
@@ -122,7 +194,7 @@
             }
 
             & a[href="#outlook"]:hover {
-                color: light-dark(#539cd7, #7fc3fb);
+                color: var(--maildo-outlook-hover);
                 background-color: #5fb3f80f;
             }
 
@@ -131,8 +203,17 @@
             }
 
             & a[href="#yahoo"]:hover {
-                color: light-dark(#ab58db, #cf87f9);
+                color: var(--maildo-yahoo-hover);
                 background-color: #c069f30f;
+            }
+
+            & a[href="#telegram"] {
+                color: #3ca3d8;
+            }
+
+            & a[href="#telegram"]:hover {
+                color: var(--maildo-telegram-hover);
+                background-color: #3ca3d80f;
             }
 
             & a[href="#whatsapp"] {
@@ -140,7 +221,7 @@
             }
 
             & a[href="#whatsapp"]:hover {
-                color: light-dark(#2aa280, #42d9ae);
+                color: var(--maildo-whatsapp-hover);
                 background-color: #36bc960f;
             }
 
@@ -149,8 +230,17 @@
             }
 
             & a[href="#skype"]:hover {
-                color: light-dark(#2f94b0, #41bddf);
+                color: var(--maildo-skype-hover);
                 background-color: #38b0d10f;
+            }
+
+            & a[href="#custom-action"] {
+                color: var(--maildo-custom-color);
+            }
+
+            & a[href="#custom-action"]:hover {
+                color: var(--maildo-custom-hover);
+                background-color: #0b790b12;
             }
         }
 
