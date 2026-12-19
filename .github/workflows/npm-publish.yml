@@ -29,5 +29,25 @@ jobs:
           cache: 'pnpm'
           registry-url: https://registry.npmjs.org/
 
-      - run: pnpm install
-      - run: pnpm publish --no-git-checks
+      # The test suite rebuilds dist/ itself (src/__tests__/dist-and-ssr.test.js).
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
+
+      # The first release of a new package can't use npm's tokenless (OIDC) publishing,
+      # because a trusted publisher can only be set up once the package exists on npm.
+      # Add an npm automation token as the NPM_TOKEN repo secret for that first release.
+      # Once trusted publishing is enabled on npmjs.com, delete the secret; nothing else
+      # in this file needs to change. NODE_AUTH_TOKEN is only overridden when the secret
+      # is set, so an empty value never blocks the OIDC login.
+      # npm (not pnpm) publishes, because npm's CLI handles the OIDC token exchange.
+      - name: Publish to npm
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: true
+        run: |
+          # Trusted publishing needs npm 11.5.1+; pin the major so a future release can't break this.
+          npm install -g npm@11
+          if [ -n "$NPM_TOKEN" ]; then
+            export NODE_AUTH_TOKEN="$NPM_TOKEN"
+          fi
+          npm publish --access public

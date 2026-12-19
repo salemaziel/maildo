@@ -1,0 +1,54 @@
+@import "./app.css";
+
+#maildo-app {
+    .maildo-root,
+    .maildo-root[data-theme="light"] {
+        --maildo-modal-bg-color: #e3e3e3;
+        --maildo-color: #4a4a4a;
+        --maildo-border-radius: 1.25rem;
+        --maildo-neu-shadow: 20px 20px 50px rgba(32, 35, 42, 0.45), -20px -20px 50px rgba(32, 35, 42, 0.35);
+        --maildo-neu-btn-bg: #e3e3e3;
+        --maildo-neu-btn-shadow: 6px 6px 12px #c1c1c1, -6px -6px 12px #ffffff;
+        --maildo-neu-btn-inset: inset 5px 5px 10px #bababa, inset -5px -5px 10px #ffffff;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .maildo-root[data-theme="auto"] {
+            --maildo-modal-bg-color: #20232a;
+            --maildo-color: #d1d1d1;
+            --maildo-neu-btn-bg: linear-gradient(145deg, #1d2026, #22252d);
+            --maildo-neu-btn-shadow: 5px 5px 10px #191b20, -5px -5px 10px #272b34;
+            --maildo-neu-btn-inset: inset 5px 5px 10px #15171b, inset -5px -5px 10px #2b2f39;
+        }
+    }
+
+    .maildo-root[data-theme="dark"] {
+        --maildo-modal-bg-color: #20232a;
+        --maildo-color: #d1d1d1;
+        --maildo-neu-btn-bg: linear-gradient(145deg, #1d2026, #22252d);
+        --maildo-neu-btn-shadow: 5px 5px 10px #191b20, -5px -5px 10px #272b34;
+        --maildo-neu-btn-inset: inset 5px 5px 10px #15171b, inset -5px -5px 10px #2b2f39;
+    }
+
+    & dialog article {
+        opacity: 0.96;
+        box-shadow: var(--maildo-neu-shadow);
+
+        & section {
+            gap: 0.65rem;
+
+            & a {
+                background: var(--maildo-neu-btn-bg);
+                box-shadow: var(--maildo-neu-btn-shadow);
+                transition: box-shadow 0.15s ease;
+
+                &:hover,
+                &:focus-visible,
+                &:active {
+                    background: var(--maildo-modal-bg-color);
+                    box-shadow: var(--maildo-neu-btn-inset);
+                }
+            }
+        }
+    }
+}

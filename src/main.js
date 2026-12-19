@@ -1,29 +1,34 @@
 import './app.css';
-import { mount } from 'svelte';
-import App from './App.svelte';
+import {
+  destroyMaildo,
+  getMaildoTypeByElement,
+  maildo,
+  maildoClickListener,
+  maildoClose,
+  maildoDirectRender,
+  maildoIsShowing,
+  maildoPreRender,
+  maildoRender,
+  maildoValidateEmail,
+  maildoValidateTel,
+} from './core/controller.js';
+import { attachWindowGlobals } from './core/globals.js';
 
-const APP_ID = 'maildo-app';
+attachWindowGlobals();
+maildo({ loadCSS: false });
 
-let app;
+export {
+  destroyMaildo,
+  getMaildoTypeByElement,
+  maildo,
+  maildoClickListener,
+  maildoClose,
+  maildoDirectRender,
+  maildoIsShowing,
+  maildoPreRender,
+  maildoRender,
+  maildoValidateEmail,
+  maildoValidateTel,
+};
 
-function init() {
-    let targetEl = document.getElementById(APP_ID);
-
-    if(!targetEl) {
-        targetEl = document.createElement('slot');
-        targetEl.id = APP_ID;
-
-        document.body.appendChild(targetEl);
-    } else if(targetEl.childElementCount > 0) {
-        console.warn('App target already exists');
-        return;
-    }
-
-    app = mount(App, {
-        target: targetEl
-    });
-}
-
-init();
-
-export default app
+export default maildo;

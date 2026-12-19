@@ -2,166 +2,119 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>Vite + Svelte</title>
+    <title>maildo playground</title>
 
     <style>
       :root {
         font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-        line-height: 1.5;
-        font-weight: 400;
-        
+        line-height: 1.6;
         color-scheme: light dark;
-        color: rgba(255, 255, 255, 0.87);
-        background-color: #242424;
-        
-        font-synthesis: none;
-        text-rendering: optimizeLegibility;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
+        color: light-dark(#213547, rgba(255, 255, 255, 0.87));
+        background-color: light-dark(#ffffff, #1e1f24);
       }
-      
-      a {
-        font-weight: 500;
-        color: #646cff;
-        text-decoration: inherit;
-      }
-      a:hover {
-        color: #535bf2;
-      }
-      
       body {
         margin: 0;
-        display: flex;
-        place-items: center;
-        min-width: 320px;
-        min-height: 100vh;
-      }
-      
-      h1 {
-        font-size: 3.2em;
-        line-height: 1.1;
-      }
-      
-      .card {
-        padding: 2em;
-      }
-      
-      #app {
-        max-width: 1280px;
-        margin: 0 auto;
         padding: 2rem;
-        text-align: center;
+        max-width: 52rem;
       }
-      
+      section {
+        margin-bottom: 2rem;
+      }
+      a {
+        color: #646cff;
+      }
       button {
-        border-radius: 8px;
-        border: 1px solid transparent;
-        padding: 0.6em 1.2em;
-        font-size: 1em;
-        font-weight: 500;
-        font-family: inherit;
-        background-color: #1a1a1a;
+        border-radius: 6px;
+        border: 1px solid #646cff55;
+        padding: 0.4rem 0.8rem;
         cursor: pointer;
-        transition: border-color 0.25s;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
       }
-      button:hover {
-        border-color: #646cff;
-      }
-      button:focus,
-      button:focus-visible {
-        outline: 4px auto -webkit-focus-ring-color;
-      }
-      
-      @media (prefers-color-scheme: light) {
-        :root {
-          color: #213547;
-          background-color: #ffffff;
-        }
-        a:hover {
-          color: #747bff;
-        }
-        button {
-          background-color: #f9f9f9;
-        }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: 1.5rem;
       }
     </style>
 
+    <script>
+      window.maildoConfig = {
+        sms: true,
+      };
+    </script>
     <script type="module" src="/src/main.js"></script>
   </head>
 
   <body>
-    <main style="padding: 1rem;">
-      <h1>Maildo</h1>
-      
-      <section>
-        <h2>Mailto</h2>
+    <main>
+      <h1>maildo</h1>
 
-        <a href="mailto:maildo@example.com">
-          mailto:maildo@example.com
-        </a><br>
-        <a href="mailto:maildo@example.com?subject=hello%20world&body=bonjour monde">
-          mailto:maildo@example.com?subject=Hello%20World&body=bonjour monde
-        </a><br>
-        <a href="mailto:maildo@example.com?cc=maildo2@example.com, maildo3@example.com&bcc=maildo4@example.com">
-          mailto:maildo@example.com?cc=maildo2@example.com, maildo3@example.com&bcc=maildo4@example.com
-        </a><br>
-  
-        <hr>
-  
-        <a href="#maildo" data-address="maildo" data-domain="example.com">
-          maildo@example.com
-        </a><br>
-        <a href="#maildo" 
-          data-address="maildo" data-domain="example.com" 
-          data-cc-address="maildo2" data-cc-domain="example.com"
-          data-bcc-address="maildo3" data-bcc-domain="example.com"
-          data-subject="Hello World" data-body="Bonjour Monde.">
-          maildo@example.com
-        </a><br>
-        <a class="maildo" href="" data-address="maildo" data-domain="example.com">
-          maildo@example.com
-        </a><br>
-  
-        <hr>
-  
-        <a class="no-maildo" href="mailto:maildo@example.com">
-          exclude mailto:maildo@example.com
-        </a><br>
+      <div class="controls">
+        <label>
+          Language:
+          <select id="lang-select">
+            <option value="en">en</option>
+            <option value="es">es</option>
+            <option value="fr">fr</option>
+            <option value="de">de</option>
+            <option value="it">it</option>
+            <option value="pt">pt</option>
+            <option value="nl">nl</option>
+            <option value="ja">ja</option>
+            <option value="zh">zh</option>
+          </select>
+        </label>
+        <button id="add-dynamic">Add dynamic mailto link</button>
+        <button onclick="maildoDirectRender('mailto:direct@example.com?subject=Direct%20Render')">
+          maildoDirectRender (mail)
+        </button>
+        <button onclick="maildoDirectRender('tel:+15551234567')">
+          maildoDirectRender (tel)
+        </button>
+        <button onclick="maildoDirectRender('sms:+15551234567?body=Hello%20via%20SMS')">
+          maildoDirectRender (sms)
+        </button>
+      </div>
+
+      <section id="mailto-section">
+        <h2>Mailto</h2>
+        <p><a href="mailto:maildo@example.com"><span>mailto:maildo@example.com (nested span)</span></a></p>
+        <p><a href="mailto:a@example.com,b@example.com?subject=Hello%20World&body=Bonjour%20monde">Multi-recipient with subject &amp; body</a></p>
+        <p><a href="mailto:maildo@example.com?cc=cc1@example.com,cc2@example.com&bcc=bcc@example.com">With CC &amp; BCC</a></p>
+        <p><a href="mailto:sales@example.com" data-custom-action-text="Book a meeting with our team" data-custom-action-url="https://example.com/book">With custom action (shortcut: a)</a></p>
+        <p><a class="dark" href="mailto:dark@example.com">Per-link dark mode (class="dark")</a></p>
+        <p><a href="#maildo" data-address="maildo" data-domain="example.com" data-subject="Less-spam">Less-spam (#maildo)</a></p>
+        <p><a href="#mailgo" data-address="legacy" data-domain="example.com">Legacy mailgo alias (#mailgo)</a></p>
+        <p><a class="no-maildo" href="mailto:excluded@example.com">Excluded (.no-maildo)</a></p>
       </section>
 
       <section>
-        <h2>Tel</h2>
-
-        <a href="tel:1234567890">
-          tel:1234567890
-        </a><br>
-
-        <a href="tel:+1(123)456-7890">
-          tel:+1(123)456-7890
-        </a><br>
-
-        <a href="callto:1234567890">
-          callto:1234567890
-        </a><br>
-
-        <hr>
-
-        <a href="#maildo" data-tel="1234567890">
-          1234567890
-        </a><br>
-        <a class="maildo" href="" data-tel="1234567890">
-          1234567890
-        </a><br>
-
-        <hr>
-
-        <a class="no-maildo" href="tel:(123)456-7890">
-          exclude tel:(123)456-7890
-        </a>
+        <h2>Tel, Callto &amp; SMS</h2>
+        <p><a href="tel:+1(555)123-4567">tel:+1(555)123-4567</a></p>
+        <p><a href="tel:+15551234567" data-telegram="telegram" data-skype="echo123">tel with Telegram + Skype username</a></p>
+        <p><a href="callto:+15551234567">callto:+15551234567</a></p>
+        <p><a href="sms:+15551234567?body=Hello%20from%20maildo">sms:+15551234567?body=Hello from maildo</a></p>
+        <p><a href="#maildo" data-tel="+15551234567" data-msg="Less-spam message" data-telegram="telegram">Less-spam tel + msg + telegram</a></p>
+        <p><a class="no-maildo" href="tel:+15550000000">Excluded (.no-maildo)</a></p>
       </section>
     </main>
+
+    <script>
+      document.getElementById('lang-select').addEventListener('change', (e) => {
+        document.documentElement.lang = e.target.value;
+      });
+      document.getElementById('add-dynamic').addEventListener('click', () => {
+        const p = document.createElement('p');
+        const a = document.createElement('a');
+        a.href = 'mailto:dynamic-' + Date.now() + '@example.com';
+        a.textContent = 'Dynamically added: ' + a.href;
+        p.appendChild(a);
+        document.getElementById('mailto-section').appendChild(p);
+      });
+    </script>
   </body>
 </html>

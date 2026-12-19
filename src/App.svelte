@@ -1,52 +1,25 @@
 <script>
-    import Mailto from './lib/Mailto.svelte';
-    import Callto from './lib/Callto.svelte';
-    import { onMount, setContext } from 'svelte';
-    import { writable } from 'svelte/store';
+  import Mailto from './lib/Mailto.svelte';
+  import Callto from './lib/Callto.svelte';
+  import { MAILDO_MAIL, MAILDO_SMS, MAILDO_TEL } from './core/constants.js';
+  import { modalState } from './core/state.svelte.js';
 
-    const MAILTO_SELECTORS = 'a[href^="mailto:"]:not(.no-maildo), a[href="#maildo"][data-address], a.maildo[data-address]';
-    const CALLTO_SELECTORS = 'a[href^="tel:"]:not(.no-maildo), a[href^="callto:"]:not(.no-maildo), a[href="#maildo"][data-tel], a.maildo[data-tel]';
+  const activeModal = $derived(modalState.activeModal);
+  const config = $derived(modalState.config);
 
-
-    // I would've converted these stores to reactive states
-    // if it didn't thoroughly break my implementation.
-
-    /** @type {import('svelte/store').Writable<HTMLAnchorElement>} */
-    const selectedMailto = writable(null);
-    setContext('selectedMailto', selectedMailto);
-
-    /** @type {import('svelte/store').Writable<HTMLAnchorElement>} */
-    const selectedCallto = writable(null);
-    setContext('selectedCallto', selectedCallto);
-    
-    onMount(() => {
-        const mailtos = document.querySelectorAll(MAILTO_SELECTORS);
-        const calltos = document.querySelectorAll(CALLTO_SELECTORS);
-        
-        mailtos.forEach((mailto) => {
-            mailto.addEventListener('click', (event) => {
-                event.preventDefault();
-
-                // @ts-ignore
-                $selectedMailto = mailto;
-            });
-        });
-
-        calltos.forEach((callto) => {
-            callto.addEventListener('click', (event) => {
-                event.preventDefault();
-
-                // @ts-ignore
-                $selectedCallto = callto;
-            });
-        });
-    });
+  const theme = $derived.by(() => {
+    if (activeModal?.forceDark || config.dark === true) return 'dark';
+    if (config.dark === false) return 'light';
+    return 'auto';
+  });
 </script>
 
-{#if $selectedMailto}
-    <Mailto />
-{/if}
-
-{#if $selectedCallto}
-    <Callto />
+{#if activeModal}
+  <div class="maildo-root" data-theme={theme}>
+    {#if activeModal.kind === MAILDO_MAIL}
+      <Mailto />
+    {:else if activeModal.kind === MAILDO_TEL || activeModal.kind === MAILDO_SMS}
+      <Callto />
+    {/if}
+  </div>
 {/if}
