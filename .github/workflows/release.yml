@@ -6,6 +6,9 @@ on:
     tags:
       - 'v*.*.*' # Trigger on pushing version tags
 
+permissions:
+  contents: write # Required to create the release
+
 jobs:
   # Create a release
   release:
